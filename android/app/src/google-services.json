@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "307702813203",
+    "project_id": "tasks-app-f76a6",
+    "storage_bucket": "tasks-app-f76a6.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:307702813203:android:136ae5443eb108427665e6",
+        "android_client_info": {
+          "package_name": "com.tasksapp.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC4c59GygLma0AdawkW9Dzg_tX8NVdmOkc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
