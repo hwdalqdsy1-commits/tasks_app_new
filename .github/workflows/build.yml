@@ -15,25 +15,14 @@ jobs:
         with:
           channel: stable
           flutter-version: '3.35.7'
-      - run: |
-          rm -rf android/app/src/main/res/mipmap-anydpi-v26
-                    sudo apt-get update && sudo apt-get install -y imagemagick
-          for s in "mdpi 48" "hdpi 72" "xhdpi 96" "xxhdpi 144" "xxxhdpi 192"; do set -- $s; convert *.jpeg -resize ${2}x${2}! android/app/src/main/res/mipmap-$1/ic_launcher.png; done
-          
       - run: flutter pub get
       - run: flutter build apk --release
-      - run: flutter build appbundle --release
       - uses: actions/upload-artifact@v4
         with:
           name: app-release
-          path: |
-            build/app/outputs/flutter-apk/app-release.apk
-            build/app/outputs/bundle/release/app-release.aab
+          path: build/app/outputs/flutter-apk/app-release.apk
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.0.${{ github.run_number }}
           name: Release v1.0.${{ github.run_number }}
-          files: |
-            build/app/outputs/flutter-apk/app-release.apk
-            build/app/outputs/bundle/release/app-release.aab
-            
+          files: build/app/outputs/flutter-apk/app-release.apk
