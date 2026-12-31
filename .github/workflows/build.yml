@@ -17,6 +17,7 @@ jobs:
           flutter-version: '3.35.7'
       - run: |
           rm -rf android/app/src/main/res/mipmap-anydpi-v26
+                    sudo apt-get update && sudo apt-get install -y imagemagick
           for s in "mdpi 48" "hdpi 72" "xhdpi 96" "xxhdpi 144" "xxxhdpi 192"; do set -- $s; convert *.jpeg -resize ${2}x${2}! android/app/src/main/res/mipmap-$1/ic_launcher.png; done
           
       - run: flutter pub get
@@ -35,3 +36,4 @@ jobs:
           files: |
             build/app/outputs/flutter-apk/app-release.apk
             build/app/outputs/bundle/release/app-release.aab
+            
